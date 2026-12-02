@@ -1,0 +1,18 @@
+#DIFERENCIAS ENTRE EL CODIGO ORIGINAL Y EL CORREGIDO
+
+#ANTES: codigo_con_defectos.py
+
+- self._incidentes.sort(key=lambda x: pos[x.gravedad])
+- return self._incidentes
+
+#DESPUES: codigo_con_defectos_corregido.py
+
++ abiertos = [
++     incidente for incidente in self._incidentes
++     if incidente.estado == "Abierto"
++ ]
+
++ return sorted(
++     abiertos,
++     key=lambda incidente: pos[incidente.gravedad]
++ )
