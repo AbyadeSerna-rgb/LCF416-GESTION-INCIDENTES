@@ -5,19 +5,12 @@ class ExportadorCSV:
     CAMPOS = ("folio", "tipo", "gravedad", "estado")
 
     def construir_filas(self, incidentes):
-        from main import IncidenteMalware, IncidenteAcceso
         filas = []
-        for incidente in incidentes:
-            if isinstance(incidente, IncidenteMalware):
-                tipo = "Malware"
-            elif isinstance(incidente, IncidenteAcceso):
-                tipo = "Acceso"
-            else:
-                tipo = getattr(incidente, "tipo", "General")
 
+        for incidente in incidentes:
             filas.append({
-                "folio": f"INC-{incidente.id}",
-                "tipo": tipo,
+                "folio": incidente.folio,
+                "tipo": incidente.tipo,
                 "gravedad": incidente.gravedad,
                 "estado": incidente.estado
             })
@@ -30,12 +23,18 @@ class ExportadorCSV:
         filas = self.construir_filas(incidentes)
 
         with destino.open(
-            "w", encoding="utf-8-sig", newline=""
+            "w",
+            encoding="utf-8-sig",
+            newline=""
         ) as archivo:
+
             escritor = csv.DictWriter(
-                archivo, fieldnames=self.CAMPOS
+                archivo,
+                fieldnames=self.CAMPOS
             )
+
             escritor.writeheader()
             escritor.writerows(filas)
 
+        print(f"Archivo CSV generado: {destino}")
         return destino

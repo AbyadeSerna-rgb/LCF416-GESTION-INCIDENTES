@@ -80,5 +80,10 @@ class TestGestionIncidentes(unittest.TestCase):
 
         self.assertEqual(len(gestor.incidentes), 1)
 
+    #T07: Un folio vacío debe generar ValueError
+    def test_T07_folio_vacio(self):
+        with self.assertRaises(ValueError):
+            Incidente("", "Prueba", "Alta")
+
 if __name__ == "__main__":
     unittest.main()
